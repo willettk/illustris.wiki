@@ -64,6 +64,7 @@ Since Illustris was part of GZ4 (the fourth phase of Galaxy Zoo, hosted on Ourob
 
 and an individual classification looks like this:
 
+```
 > db.galaxy_zoo_classifications.findOne({'workflow_id':ObjectId("55db71251766276613000002"),'user_name':'KWillett'})
 {
 	"_id" : ObjectId("55e8b23417662700c60004bb"),
@@ -117,6 +118,7 @@ and an individual classification looks like this:
 	],
 	"user_name" : "KWillett"
 }
+```
 
 Ouroboros also makes CSV files with the classifications **split by dataset**, which can be very useful. Those are generated weekly and are located on the AWS bucket `s3://zooniverse-data/ouroboros/`. If you have the AWS command-line client installed, and you have access to the bucket, you can download the file like this:
 
@@ -127,6 +129,6 @@ Note that why one usually replaces the YYYY-MM-DD string in the filename above t
 The Illustris data (like all phases of Galaxy Zoo) have been fully assembled by Kyle Willett on the UMN extragal server, although that's imminently to be put somewhere more public-facing (at least for the GZ science team). Data on `/data/extragal/willett/gz4/illustris` includes:
 
 - `catalogs/` - CSV/FITS tables of the collated classifications, run with the [aggregation code](https://github.com/CitizenScienceInAstronomyWorkshop/gz_reduction_sandbox) written by Brooke and Kyle.
-- `fits/` - raw FITS images of every cutout for the GZ-Illustris sample. There are 48 FITS images for each galaxy: (3 bands, corresponding to g, r, and i) x (4 camera angles) x (4 backgrounds).
+- `fits/` - raw FITS images of every cutout for the GZ-Illustris sample. There are 48 FITS images for each unique galaxy: (3 bands, corresponding to g, r, and i) x (4 camera angles) x (4 backgrounds).
 - `metadata/` - the same information stored in the `subjects` on MongoDB. A very small subset of the full data available for each subject via Illustris; this only includes the subhalo_id, camera angle, background, absolute magnitudes, half-light radius, stellar mass, and star formation rate.
-- `png/` - the actual color-composite images used on the GZ site (we used PNGs instead of JPGs). 
+- `png/` - the actual color-composite images used on the GZ site (we used PNGs instead of JPGs). 16 images for each unique galaxy: (4 camera angles) x (4 backgrounds).
